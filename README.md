@@ -5,6 +5,7 @@ A real-time audio transcription web application built with **Next.js, React, Nod
 The application captures microphone audio in the browser, streams the audio to a Node.js backend over WebSockets, sends the audio to Deepgram's real-time Speech-to-Text API, and displays the transcription live as the user speaks.
 
 After a recording is stopped, the finalized transcription is saved and can be searched, edited, copied, downloaded, or deleted. The application can also generate an AI-powered summary of completed transcriptions.
+
 ---
 
 ## Table of Contents
