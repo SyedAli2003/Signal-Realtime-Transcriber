@@ -5,7 +5,39 @@ A real-time audio transcription web application built with **Next.js, React, Nod
 The application captures microphone audio in the browser, streams the audio to a Node.js backend over WebSockets, sends the audio to Deepgram's real-time Speech-to-Text API, and displays the transcription live as the user speaks.
 
 After a recording is stopped, the finalized transcription is saved and can be searched, edited, copied, downloaded, or deleted. The application can also generate an AI-powered summary of completed transcriptions.
+---
 
+## Table of Contents
+
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Architecture](#architecture)
+- [How It Works](#how-it-works)
+  - [1. Audio Capture](#1-audio-capture)
+  - [2. Browser-to-Backend Streaming](#2-browser-to-backend-streaming)
+  - [3. Backend-to-Deepgram Streaming](#3-backend-to-deepgram-streaming)
+  - [4. Live Transcription](#4-live-transcription)
+- [Transcript Deduplication](#transcript-deduplication)
+- [Saving Transcriptions](#saving-transcriptions)
+- [AI-Powered Summaries](#ai-powered-summaries)
+- [Transcription Management](#transcription-management)
+- [Connection Recovery](#connection-recovery)
+- [User Interface](#user-interface)
+- [Why WebSockets?](#why-websockets)
+- [Why Keep Deepgram on the Backend?](#why-keep-deepgram-on-the-backend)
+- [Data Storage](#data-storage)
+- [Setup](#setup)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Environment Variables](#environment-variables)
+  - [Running the Application](#running-the-application)
+- [Typical Usage](#typical-usage)
+- [Assumptions](#assumptions)
+- [Error Handling](#error-handling)
+- [Future Improvements](#future-improvements)
+- [Project Structure](#project-structure)
+- [AI Usage](#ai-usage)
+- [Conclusion](#conclusion)
 ---
 
 ## Features
