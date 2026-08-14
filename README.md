@@ -1,36 +1,142 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Signal — Real-Time Audio Transcriber
 
-## Getting Started
+A real-time audio transcription web application built with Next.js, React, Node.js, WebSockets, and the Deepgram API.
 
-First, run the development server:
+The application captures microphone audio in the browser, streams the audio to a Node.js backend over WebSockets, sends the audio to Deepgram's real-time Speech-to-Text API, and displays the transcription live as the user speaks.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+After a recording is stopped, the finalized transcription is saved and can be searched, edited, copied, downloaded, or deleted. The application can also generate an AI-powered summary of completed transcriptions.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Core Features
 
-## Learn More
+- Real-time microphone transcription
+- Live/interim captions while speaking
+- Finalized transcription results
+- Start / Stop recording controls
+- WebSocket-based real-time communication
+- Deepgram Nova-3 Speech-to-Text
+- English-language transcription
+- Smart formatting
+- Automatic punctuation
+- Persistent transcription history
+- Backend-side transcript saving
 
-To learn more about Next.js, take a look at the following resources:
+### Additional Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- AI-powered transcription summaries
+- Editable transcription titles and text
+- Search through saved transcriptions
+- Delete saved transcriptions
+- Copy transcripts to clipboard
+- Download individual transcripts as `.txt`
+- Export all transcription history as `.json`
+- Automatic titles for saved transcripts
+- Recording timer
+- Live audio visualizer
+- Automatic WebSocket reconnection
+- Microphone noise suppression
+- Echo cancellation
+- Automatic gain control
+- Modern responsive user interface
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Tech Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Frontend
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js
+- React
+- JavaScript
+- Web Audio API
+- AudioWorklet API
+- WebSockets
+- CSS Modules
+
+### Backend
+
+- Node.js
+- WebSocket (`ws`)
+- Deepgram JavaScript SDK
+- HTTP server
+- JSON file-based storage
+
+### APIs
+
+- Deepgram Real-Time Speech-to-Text API
+- Deepgram Text Intelligence API
+
+---
+
+# Architecture
+
+The application follows a client-server architecture with WebSockets used for real-time communication.
+
+```text
+                        ┌──────────────────────┐
+                        │       Browser        │
+                        │                      │
+                        │      Next.js         │
+                        │       React          │
+                        │                      │
+                        │    Microphone        │
+                        │        │             │
+                        │        ▼             │
+                        │   AudioWorklet       │
+                        └────────┬─────────────┘
+                                 │
+                                 │ PCM Audio
+                                 │ WebSocket
+                                 ▼
+                        ┌──────────────────────┐
+                        │      Node.js         │
+                        │                      │
+                        │  WebSocket Server    │
+                        │        │             │
+                        └────────┬─────────────┘
+                                 │
+                                 │ Audio Stream
+                                 ▼
+                        ┌──────────────────────┐
+                        │      Deepgram        │
+                        │                      │
+                        │      Nova-3          │
+                        │    Speech-to-Text    │
+                        └────────┬─────────────┘
+                                 │
+                                 │ Interim / Final
+                                 │ Transcription
+                                 ▼
+                        ┌──────────────────────┐
+                        │      Node.js         │
+                        │                      │
+                        │ Transcript Handling  │
+                        │        │             │
+                        │        ▼             │
+                        │ transcriptions.json  │
+                        └────────┬─────────────┘
+                                 │
+                                 │ WebSocket
+                                 ▼
+                        ┌──────────────────────┐
+                        │       Browser        │
+                        │                      │
+                        │    Live Captions     │
+                        │                      │
+                        │   Saved Sessions     │
+                        │   Search / Edit      │
+                        │   Delete / Export    │
+                        └──────────────────────┘
+
+                    After transcription:
+
+                        Transcript
+                            │
+                            ▼
+                    Deepgram Text Intelligence
+                            │
+                            ▼
+                       AI Summary
